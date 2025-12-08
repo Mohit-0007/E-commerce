@@ -1,8 +1,8 @@
 import React from 'react'
 
-const Card = ({link,price,name}) => {
+const Card = ({link,price,name,onClick}) => {
   return (
-       <div className="col-lg-2 col-md-4 col-6">
+       <div className="col-lg-2 col-md-4 col-6 " onClick={onClick}>
            <div className="row">
             <div className="col-12">  
                 <img src={link} alt="img" className='img-fluid' />

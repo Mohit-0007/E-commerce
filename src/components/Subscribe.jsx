@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 const Subscribe = () => {
 
     const [subValue, setSub] = useState('')
-    console.log(subValue)
+    // console.log(subValue)
     return (
         <div className="container mb-5 pb-5">
             <div className="row d-flex justify-content-center">

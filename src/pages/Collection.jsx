@@ -1,11 +1,38 @@
 import React, { useState } from 'react'
 import CollectionCards from '../components/CollectionCards';
-
-
+import { useNavigate } from 'react-router-dom';
+import { useApi } from '../components/GetApi'
 const Collection = () => {
     const [selected, setSelected] = useState('Price: Low To High');
     const [check, setCheck] = useState('');
     const [type, setType] = useState('');
+    const { data } = useApi()
+    const navigate = useNavigate();
+    const handelsubmit = (id) => {
+        navigate(`/product/${id}`);
+        // console.log("product data");
+    }
+
+ let filtered = data.filter((e) => {
+  if (check && type) {
+    return e.productCategory === check && e.subCategory === type;
+  } else if (check && !type) {
+    return e.productCategory === check;
+  } else {
+    return true;
+  }
+});
+
+if (selected === "Price: Low To High") {
+  filtered.sort((a, b) => a.Price - b.Price);
+} else if (selected === "Price: High To Low") {
+  filtered.sort((a, b) => b.Price - a.Price);
+}
+
+
+    // console.log("check",check)
+    // console.log("type",type)
+
     return (
         <div className="container my-5">
             <div className="row justify-content-center">
@@ -62,7 +89,6 @@ const Collection = () => {
                                         </label>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -86,7 +112,6 @@ const Collection = () => {
                                         <ul className="dropdown-menu">
                                             <li><button className="dropdown-item" onClick={() => setSelected('Price: Low To High')}>Price: Low To High</button></li>
                                             <li><button className="dropdown-item" onClick={() => setSelected('Price: High To Low')}>Price: High To Low</button></li>
-                                            <li><button className="dropdown-item" onClick={() => setSelected('Newest First')}>Newest First</button></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -95,38 +120,13 @@ const Collection = () => {
                         {/* cards */}
                         <div className="col-lg-12  mt-4 mt-lg-1 ">
                             <div className="row d-flex justify-content-start ">
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                                <CollectionCards name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                                <CollectionCards name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                                <CollectionCards name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                                <CollectionCards name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                                <CollectionCards name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                                <CollectionCards name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
+                                {
+
+                                    filtered.map((e) => {
+
+                                            return <CollectionCards name={e.productName} link={`http://localhost:3000/upload/${e.image[0]}`} price={`$${e.Price}`} key={e._id} onClick={() => handelsubmit(e._id)} />   
+                                    })
+                                }
                             </div>
                         </div>
                     </div>

@@ -2,10 +2,18 @@
 import { Link } from "react-router-dom";
 import Card from "../components/Card";
 import Subscribe from "../components/Subscribe";
+import { useNavigate } from 'react-router-dom';
+import { useApi } from '../components/GetApi'
 const Home = () => {
+
+  const { data } = useApi()
+  const navigate = useNavigate();
+  const handelsubmit = (id) => {
+    navigate(`/product/${id}`);
+    console.log("product data");
+  }
   return (
     <>
-
       {/* Hero section */}
 
       <div className="container mt-2">
@@ -37,18 +45,11 @@ const Home = () => {
             <div className="row">
               <div className="col-12">
                 <div className="row d-flex justify-content-center ">
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                  <Card name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3617.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3619.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3634.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3635.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3635.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3635.png" price="$149" />
+                  {
+                    data.slice(0,12).map((e) => {
+                       return <Card name={e.productName} link={`http://localhost:3000/upload/${e.image[0]}`} price={`$${e.Price}`} key={e._id} onClick={()=>handelsubmit(e._id)} />
+                    })
+                  }
                 </div>
               </div>
             </div>
@@ -68,12 +69,11 @@ const Home = () => {
             <div className="row">
               <div className="col-12">
                 <div className="row d-flex justify-content-center ">
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3608.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3609.png" price="$149" />
-                  <Card name="Men Pure Cotton T-shirt" link="/Cards-img/Rectangle 3611.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3613.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3615.png" price="$149" />
-                  <Card name="Women Round Neck Cotton Top" link="/Cards-img/Rectangle 3616.png" price="$149" />
+                                   {
+                    data.slice(0,6).map((e) => {
+                       return <Card name={e.productName} link={`http://localhost:3000/upload/${e.image[0]}`} price={`$${e.Price}`} key={e._id} onClick={() =>handelsubmit(e._id)} />
+                    })
+                  }
                 </div>
               </div>
             </div>
@@ -105,7 +105,7 @@ const Home = () => {
 
       {/* Subscribe now  section*/}
 
-      <Subscribe/>
+      <Subscribe />
 
     </>
   )

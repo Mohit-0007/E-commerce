@@ -2,7 +2,7 @@ import React from 'react'
 import { useState } from 'react'
 
 const Cart = () => {
-  const [hidecart,setCart] = useState(true);
+  const [hidecart,setCart] = useState(1);
     return (
 <>
             
@@ -38,7 +38,7 @@ const Cart = () => {
                 </div>
 
                 <div class="col-lg-4 col-4 col-lg-2 ms-md-auto ms-0 ">
-                  <input type="number" name="cartnumber" min="1"
+                  <input type="number" name="cartnumber" min={1}
                          class="form-control text-center shadow-none border"/>
                 </div>
 

@@ -1,21 +1,63 @@
+
 .card-name{
  font-size: 10px;
 }
 
 .header-color{
   color:rgb(107, 106, 106);
-
 }
+
 .sub-input{
     width: 100%;
     height: 100%;
 }
+
 input:focus{
   outline: none;
 }
+
 .remove-shadow:focus{
   box-shadow: none;
 }
+
 button,.search {
   cursor: pointer;
 }
+
+.size-color{
+  background-color: #E2E8F0;
+}
+
+
+.size-btn {
+  border: 1px solid #ddd;
+  min-width: 55px;
+  border-radius: 0;
+  background-color: #fff;
+  font-weight: 500;
+}
+/* image */
+
+.upload-box {
+      border: 1px dashed #ccc;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+      background-color: #fafafa;
+    }
+    .upload-box:hover {
+      border-color: #0d6efd;
+      background-color: #f1f5ff;
+    }
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .img-border{
+      border: 1px dashed #a0a0a0;;
+    }

@@ -9,6 +9,11 @@ import Signup from './pages/Signup'
 import Signin from './pages/Signin'
 import Cart from './pages/Cart'
 import Product from './pages/Product'
+import AdminPannel from './pages/AdminPannel'
+
+
+
+
 
 function App() {
   return (
@@ -22,7 +27,8 @@ function App() {
        <Route path='/signup'element={<Signup/>}/>
        <Route path='/signin'element={<Signin/>}/>
        <Route path='/cart'element={<Cart/>}/>
-       <Route path='/product'element={<Product/>}/>
+       <Route path='/product/:id'element={<Product/>}/>
+       <Route path='/add'element={<AdminPannel/>}/>
     </Routes>
     <Footer/>
     </>

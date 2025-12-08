@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 const Signin = () => {
      const {register,handleSubmit,formState:{errors}}=useForm()
-        const submit=(data)=>{
+     const submit=(data)=>{
               console.log(data);
         }
   return (

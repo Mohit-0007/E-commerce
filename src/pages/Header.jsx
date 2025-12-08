@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
+import { useNavigate } from 'react-router-dom';
 const Header = () => {
   const [show, setShow] = useState(false)
-
+  const navigate = useNavigate()
+   if(show==true){
+     navigate(`/product`)
+   }
   return (
 
     <>
@@ -20,11 +23,6 @@ const Header = () => {
        <div>
             <i className={!show?`fa-solid fa-magnifying-glass mx-1 search my-auto${!show}`:"d-none"} onClick={() => setShow(!show?"d-none":"d-block")}></i>
        </div>
-  
-  
-
-
-
             <div className="dropdown ms-2 my-auto">
               <div data-bs-toggle='dropdown' role="button">
                 <i className="fa-solid fa-user text-dark"></i>
@@ -38,8 +36,7 @@ const Header = () => {
                 </div>
               </div>
             </div>
-
-
+            
             <Link to='/cart' className="text-dark mx-2 my-auto">
               <i className="fa-solid fa-cart-shopping "></i>
             </Link>
